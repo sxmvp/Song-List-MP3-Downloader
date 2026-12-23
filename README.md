@@ -10,5 +10,10 @@ All you have to do is put in a list of songs (search queries) in the songs.txt f
 
 1. In the folder in your file explorer right click anywhere and click on "Open in Terminal".
 2. Then type `python .\mp3converter.py` and press enter.
-3. If there's the whole Youtube converter name in the beginning, right click renamer_code.ps1 and 
-choose "Run with Powershell". As long as the songs are in downloads it'll run and rename them to cut out the fluff.
+3. To change all the names of the files and add song tags, use the Picard app to dump everything, scan and overwrite the MP3s with their tags and album pictures.
+
+
+**TIPS**
+- Use https://www.chosic.com/spotify-playlist-exporter/ to turn your Spotify playlists to text.
+- Use AI to format the list and put the word "topic" after every song so the first video is more likely to be the official video.
+- To check if anything's missing, select all the downloaded files in Downloads and right click Copy As Path to copy as text. Then ask AI to compare and see if anything's missing to the Spotify playlist txt file.
