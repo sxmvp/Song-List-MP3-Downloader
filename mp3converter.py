@@ -8,7 +8,7 @@ options = Options()
 options.add_experimental_option("detach", True)
 driver = webdriver.Chrome(options=options)
 driver.maximize_window()
-converter = "https://cnvmp3.com/v55"
+converter = "https://en.mp3now.com/23nov26"
 
 
 # Get the list
@@ -39,17 +39,23 @@ for i in song_list:
 
     # Find the input box
     input_box = wait.until(
-        ec.element_to_be_clickable((By.ID, 'video-url'))
+        ec.element_to_be_clickable((By.XPATH, '//*[@id="mn-url"]'))
     )
     input_box.send_keys(video_url)
 
     # Submit
     check = wait.until(
-        ec.element_to_be_clickable((By.ID, 'convert-button-1'))
+        ec.element_to_be_clickable((By.XPATH, '//*[@id="convert"]/form/div/button'))
     )
     check.click()
 
-    # Wait for conversion to complete
+    # Wait for the download button to be clickable
     again = wait.until(
-        ec.element_to_be_clickable((By.XPATH, '//*[@id="convert-again-btn"]'))
+        ec.element_to_be_clickable((By.XPATH, '//*[@id="mn-panel-audio"]/ul/li[3]/div[2]/button'))
     )
+    again.click()
+
+    finished = wait.until(
+        ec.element_to_be_clickable((By.XPATH, '//*[@id="mn-panel-audio"]/ul/li[3]/div[3]/a'))
+    )
+    finished.click()
