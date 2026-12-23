@@ -1,3 +1,4 @@
+import time
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
@@ -59,3 +60,5 @@ for i in song_list:
         ec.element_to_be_clickable((By.XPATH, '//*[@id="mn-panel-audio"]/ul/li[3]/div[3]/a'))
     )
     finished.click()
+    #wait
+    time.sleep(2)
